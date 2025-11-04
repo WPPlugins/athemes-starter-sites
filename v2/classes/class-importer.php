@@ -1367,10 +1367,10 @@ class Athemes_Starter_Sites_Importer {
 			update_option( 'woocommerce_queue_flush_rewrite_rules', 'yes' );
 		}
 
-		/**
-		 * Action hook.
-		 */
-		do_action( 'atss_finish_import', $demo_id, $custom_import_settings );
+	/**
+	 * Action hook.
+	 */
+	do_action( 'atss_finish_import', $demo_id, $custom_import_settings ?? array() );
 
 		/**
 		 * Return successful AJAX.

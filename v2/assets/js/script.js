@@ -257,8 +257,11 @@ _dcs.account = 5598225;
       });
       $atss.on('click', '.atss-import-with-content-type', function () {
         var isChecked = true;
+        var hasAnyChecked = false;
         $('.atss-import-with-content-type').each(function () {
-          if (!$(this).is(':checked')) {
+          if ($(this).is(':checked')) {
+            hasAnyChecked = true;
+          } else {
             isChecked = false;
           }
         });
@@ -266,6 +269,13 @@ _dcs.account = 5598225;
           $atss.find('.atss-import-content-select').removeClass('atss-hidden');
         } else {
           $atss.find('.atss-import-content-select').addClass('atss-hidden');
+        }
+
+        // Enable or disable Next button based on whether any content type is selected
+        if (hasAnyChecked) {
+          $atss.find('.atss-import-next-button').prop('disabled', false).removeClass('disabled');
+        } else {
+          $atss.find('.atss-import-next-button').prop('disabled', true).addClass('disabled');
         }
       });
       $atss.on('click', '.atss-import-start-button', function (e) {
